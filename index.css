@@ -1,0 +1,595 @@
+/* Custom Properties & Design System */
+:root {
+    --bg-dark: #090d16;
+    --card-bg: rgba(20, 28, 45, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Harmonious colors matching the guide values */
+    --color-orange: hsl(24, 95%, 53%);
+    --color-green: hsl(142, 71%, 45%);
+    --color-blue: hsl(217, 91%, 60%);
+    --color-yellow: hsl(45, 93%, 47%);
+    
+    --color-orange-rgb: 249, 115, 22;
+    --color-green-rgb: 34, 197, 94;
+    --color-blue-rgb: 59, 130, 246;
+    --color-yellow-rgb: 234, 179, 8;
+    
+    --accent-primary: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+    --font-korean: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-english: 'Outfit', sans-serif;
+}
+
+/* Reset & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-korean);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+/* Ambient Glow Backgrounds */
+.bg-glow {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.25;
+    filter: blur(120px);
+}
+.bg-glow-1 {
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, rgba(139, 92, 246, 0.1) 80%);
+}
+.bg-glow-2 {
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(236, 72, 153, 0.1) 80%);
+}
+
+/* Container & Layout */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Screens Management with transitions */
+.screen {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: absolute;
+    width: 100%;
+    left: 0;
+    visibility: hidden;
+}
+.screen.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+    position: relative;
+    visibility: visible;
+}
+
+/* Header Styles */
+.gate-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+.header-badge {
+    display: inline-block;
+    font-family: var(--font-english);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    color: #fca5a5;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.gate-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, #ffffff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.8rem;
+}
+.gate-header .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    font-weight: 300;
+}
+
+/* Progress Tracker Styling */
+.progress-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+}
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.progress-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.progress-count {
+    font-family: var(--font-english);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f97316;
+}
+.progress-bar-wrapper {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 9999px;
+    overflow: hidden;
+    position: relative;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #f97316 0%, #3b82f6 100%);
+    border-radius: 9999px;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
+}
+
+/* Guides Grid & Cards styling */
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+.guide-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Card Status badge */
+.card-status-badge {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+/* Hover and Focus effect on cards */
+.guide-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+/* Active/Read State for Cards */
+.guide-card.is-read {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(249, 115, 22, 0.3);
+}
+.guide-card.is-read .card-status-badge {
+    background: rgba(249, 115, 22, 0.15);
+    border-color: rgba(249, 115, 22, 0.3);
+    color: #fdba74;
+}
+.guide-card.is-read .status-dot {
+    background: var(--color-orange);
+    box-shadow: 0 0 8px var(--color-orange);
+}
+
+/* Card Header elements */
+.card-header {
+    margin-bottom: 1.25rem;
+}
+.guide-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-bottom: 0.75rem;
+}
+.guide-num {
+    font-family: var(--font-english);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-orange);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.guide-topic {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Value Badges with specialized styles */
+.value-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+.badge-icon {
+    width: 14px;
+    height: 14px;
+}
+.badge-orange {
+    background: rgba(var(--color-orange-rgb), 0.1);
+    color: #ffedd5;
+    border-color: rgba(var(--color-orange-rgb), 0.2);
+}
+.badge-green {
+    background: rgba(var(--color-green-rgb), 0.1);
+    color: #dcfce7;
+    border-color: rgba(var(--color-green-rgb), 0.2);
+}
+.badge-blue {
+    background: rgba(var(--color-blue-rgb), 0.1);
+    color: #dbeafe;
+    border-color: rgba(var(--color-blue-rgb), 0.2);
+}
+.badge-yellow {
+    background: rgba(var(--color-yellow-rgb), 0.1);
+    color: #fef9c3;
+    border-color: rgba(var(--color-yellow-rgb), 0.2);
+}
+
+/* Card Body text hierarchy */
+.card-body {
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+}
+.guide-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+}
+.guide-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: justify;
+    word-break: keep-all;
+}
+
+/* Card Confirm Buttons */
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+.confirm-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    font-family: var(--font-korean);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-check-icon {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    transform: scale(0.8);
+    transition: all 0.2s ease;
+}
+.guide-card:hover .confirm-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+.guide-card.is-read .confirm-btn {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: rgba(249, 115, 22, 0.4);
+    color: #ffffff;
+}
+.guide-card.is-read .btn-check-icon {
+    opacity: 1;
+    transform: scale(1.1);
+    color: #ffedd5;
+}
+
+/* Sticky / Bottom Consent Section */
+.consent-section {
+    position: sticky;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5rem 2rem;
+    border-radius: 24px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 
+                0 0 40px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.consent-hint {
+    font-size: 0.875rem;
+    color: #fb923c;
+    margin-bottom: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.consent-hint.success {
+    color: #4ade80;
+}
+
+/* Agree Button Stylings */
+.agree-button {
+    width: 100%;
+    max-width: 580px;
+    height: 3.5rem;
+    background: var(--text-muted);
+    border: none;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: var(--font-korean);
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: not-allowed;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+.agree-button:not([disabled]) {
+    background: var(--accent-primary);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+    animation: buttonPulse 2s infinite;
+}
+.agree-button:not([disabled]):hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 6px 25px rgba(249, 115, 22, 0.5), 
+                0 0 15px rgba(139, 92, 246, 0.3);
+}
+.agree-button:not([disabled]):active {
+    transform: translateY(1px);
+}
+.agree-btn-content {
+    letter-spacing: -0.01em;
+}
+.arrow-icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.agree-button:not([disabled]):hover .arrow-icon {
+    transform: translateX(4px);
+}
+
+/* Pulse animation for active button */
+@keyframes buttonPulse {
+    0% {
+        box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 28px rgba(249, 115, 22, 0.7), 
+                    0 0 15px rgba(236, 72, 153, 0.4);
+    }
+    100% {
+        box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+    }
+}
+
+/* 2. Main Activity Screen Styles */
+#activity-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+.success-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 3.5rem 2.5rem;
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.success-icon-wrapper {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.15);
+    border: 2px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+}
+.success-svg {
+    width: 36px;
+    height: 36px;
+}
+.success-card h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.success-message {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+.activity-placeholder {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 1.75rem;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+.activity-placeholder h3 {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+.activity-placeholder p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+.activity-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.feat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+}
+.feat-badge {
+    font-family: var(--font-english);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+.feat-1 { background: rgba(249, 115, 22, 0.15); color: #f97316; }
+.feat-2 { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+.feat-3 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+.feat-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+.back-to-gate-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-family: var(--font-korean);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.back-to-gate-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+    .gate-header h1 {
+        font-size: 1.85rem;
+    }
+    .guides-grid {
+        grid-template-columns: 1fr;
+    }
+    .consent-section {
+        padding: 1.25rem 1.25rem;
+        bottom: 1rem;
+    }
+    .agree-button {
+        font-size: 0.95rem;
+        height: 3.25rem;
+    }
+    .success-card {
+        padding: 2rem 1.5rem;
+    }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI 윤리 핵심가이드 게이트</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background glow elements for visual aesthetics -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <!-- 1. Ethics Gate Screen -->
+        <main id="gate-screen" class="screen active">
+            <header class="gate-header">
+                <span class="header-badge">AI Ethics Agreement</span>
+                <h1>생성형 AI 활용 윤리 핵심가이드</h1>
+                <p class="subtitle">본 활동에 참여하기 전, 올바른 AI 활용을 위해 윤리 핵심가이드를 확인해 주세요.</p>
+                
+                <!-- Progress Tracker -->
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">가이드 확인 진행도</span>
+                        <span id="progress-text" class="progress-count">0 / 6</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Guide Cards Grid -->
+            <section class="guides-grid">
+                <!-- Card 1 -->
+                <div class="guide-card" data-id="1" onclick="toggleRead(1)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 1</span>
+                            <span class="guide-topic">활용 목적</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-orange" title="주도성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg>
+                                주도성
+                            </span>
+                            <span class="badge badge-green" title="합목적성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <circle cx="12" cy="12" r="6" />
+                                    <circle cx="12" cy="12" r="2" />
+                                </svg>
+                                합목적성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">생성형 AI 활용의 목적과 범위를 스스로 설정하고 책임져요.</h3>
+                        <p class="guide-desc">생성형 AI를 어떤 목적으로, 어느 범위까지 활용할지 스스로 기준을 세워요. 그 기준이 상황마다 흔들린다면, 생성형 AI를 활용하는 게 아니라 끌려다니는 거예요. 활용한 결과에 대한 책임은 언제나 나에게 있어요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="guide-card" data-id="2" onclick="toggleRead(2)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 2</span>
+                            <span class="guide-topic">주도적 학습</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-orange" title="주도성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg>
+                                주도성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">내가 먼저 시도하고, 생성형 AI의 결과물에 나만의 통찰을 담아 완성해요.</h3>
+                        <p class="guide-desc">생성형 AI는 훌륭한 도구일 뿐, 나를 대신할 수는 없어요. 생성형 AI에게 묻기 전, 주제에 대해 나의 가설이나 논리 구조를 먼저 세워요. 생성형 AI의 결과물이 나오면, 그대로 복사하지 않고 나의 경험, 비판적 시각, 독창적인 해석을 덧입혀 나만의 색깔을 담아 최종 결과물을 만들어요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="guide-card" data-id="3" onclick="toggleRead(3)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 3</span>
+                            <span class="guide-topic">비판적 검증</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-orange" title="주도성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg>
+                                주도성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">생성형 AI의 한계를 분석하고, 자료를 찾아 결과물을 비판적으로 검증해요.</h3>
+                        <p class="guide-desc">생성형 AI는 확률적으로 그럴싸한 답변을 내놓을 뿐, 항상 진실만을 말하지는 않아요. 생성형 AI가 제시한 수치, 인물, 사건이 사실인지 반드시 교과서, 원본, 공신력 있는 기관의 자료를 통해 교차 검증해요. 생성형 AI의 답변 속 숨겨진 편향성을 찾아내고, 중립적인 시각에서 정보를 재구성해요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="guide-card" data-id="4" onclick="toggleRead(4)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 4</span>
+                            <span class="guide-topic">사고의 확장</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-orange" title="주도성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg>
+                                주도성
+                            </span>
+                            <span class="badge badge-green" title="합목적성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <circle cx="12" cy="12" r="6" />
+                                    <circle cx="12" cy="12" r="2" />
+                                </svg>
+                                합목적성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">생성형 AI를 보조 도구로 삼아 사고의 범위와 깊이를 확장해요.</h3>
+                        <p class="guide-desc">생성형 AI를 '내 사고를 확장하는 지적 대화 파트너'로 활용해요. '나의 생각에 대한 반론을 제시해 줘', '다른 관점에서 나의 생각을 분석해 줘'와 같은 심화 질문을 통해 생각의 범위를 넓혀요. 혼자 해결하기 어려운 복잡한 데이터나 추상적인 개념을 이해할 때는 생성형 AI를 보조도구로 활용하여 깊이를 더해요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="guide-card" data-id="5" onclick="toggleRead(5)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 5</span>
+                            <span class="guide-topic">안전과 관계</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-blue" title="안전성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 11l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                안전성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">데이터 보안과 정서적 자립을 통해 디지털 시민성을 완성해요.</h3>
+                        <p class="guide-desc">나 또는 타인의 민감한 정보를 생성형 AI에 입력하지 않으며, 공용기기 로그아웃 등 기본 보안 수칙을 잘 지켜요. 생성형 AI가 주는 편리함이나 인위적 공감에 매몰되지 않도록 정서적 주체성을 잃지 않도록 주의해요. 선생님 또는 친구와의 실제적인 교류와 토론을 통해 건강한 자아를 확립하고 정서적 독립을 유지해요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="guide-card" data-id="6" onclick="toggleRead(6)">
+                    <div class="card-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-txt">미확인</span>
+                    </div>
+                    <div class="card-header">
+                        <div class="guide-meta">
+                            <span class="guide-num">가이드 6</span>
+                            <span class="guide-topic">투명성·윤리</span>
+                        </div>
+                        <div class="value-badges">
+                            <span class="badge badge-yellow" title="투명성">
+                                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                    <line x1="11" y1="8" x2="11" y2="14" />
+                                    <line x1="8" y1="11" x2="14" y2="11" />
+                                </svg>
+                                투명성
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="guide-title">생성형 AI 활용 사실을 투명하게 공개하며 학술적 정직성을 실천해요.</h3>
+                        <p class="guide-desc">어떤 단계에서 어떤 생성형 AI를 사용했는지, 프롬프트는 무엇이었는지 명확히 기록해요. 생성형 AI의 도움을 받은 부분을 투명하게 밝힘으로써 자신의 노력이 들어간 부분과 생성형 AI의 기여를 구분하고, 표절 시비로부터 나의 학문적 정당성을 보호해요.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="confirm-btn">
+                            <span class="btn-check-icon">✓</span>
+                            <span class="btn-label">가이드 확인</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sticky Consent Bar -->
+            <footer class="consent-section">
+                <p id="consent-warning" class="consent-hint">모든 가이드 카드를 클릭하여 내용을 확인하셔야 동의 버튼이 활성화됩니다.</p>
+                <button id="gate-agree-btn" class="agree-button" disabled onclick="enterMainActivity()">
+                    <span class="agree-btn-content">
+                        나는 윤리 핵심가이드를 빠짐없이 읽고 이를 실천하겠습니다.
+                    </span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </footer>
+        </main>
+
+        <!-- 2. Main Activity Screen (Initially Hidden) -->
+        <section id="activity-screen" class="screen">
+            <div class="success-card">
+                <div class="success-icon-wrapper">
+                    <svg class="success-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>서약 완료 및 활동 진입</h2>
+                <p class="success-message">생성형 AI 윤리 핵심가이드를 준수할 것을 약속하셨습니다.</p>
+                <div class="activity-placeholder">
+                    <h3>🎨 본 활동: AI 협업 창의 클래스</h3>
+                    <p>이제 아래의 활동 도구와 가이드를 활용해 주도적이고 책임감 있는 학습을 시작해 보세요.</p>
+                    <div class="activity-features">
+                        <div class="feat-item">
+                            <span class="feat-badge feat-1">도구 01</span>
+                            <h4>통찰력 설계 보드</h4>
+                        </div>
+                        <div class="feat-item">
+                            <span class="feat-badge feat-2">도구 02</span>
+                            <h4>질문 고도화 프롬프트</h4>
+                        </div>
+                        <div class="feat-item">
+                            <span class="feat-badge feat-3">도구 03</span>
+                            <h4>학술적 출처 기록 패널</h4>
+                        </div>
+                    </div>
+                </div>
+                <button class="back-to-gate-btn" onclick="resetGate()">다시 가이드 보기</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
