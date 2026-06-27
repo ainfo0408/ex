@@ -136,3 +136,47 @@ function resetGate() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 400);
 }
+
+/**
+ * Opens a modal popup
+ * @param {string} targetId - ID of the modal overlay element
+ */
+function openModal(targetId) {
+    const modal = document.getElementById(targetId);
+    if (!modal) return;
+    modal.classList.add('is-active');
+    document.body.style.overflow = 'hidden'; // Prevent main page scrolling
+}
+
+/**
+ * Closes a modal popup
+ * @param {string} targetId - ID of the modal overlay element
+ */
+function closeModal(targetId) {
+    const modal = document.getElementById(targetId);
+    if (!modal) return;
+    modal.classList.remove('is-active');
+    document.body.style.overflow = ''; // Restore main page scrolling
+}
+
+/**
+ * Closes modal if user clicks outside the modal box (on overlay)
+ * @param {MouseEvent} event - Click event
+ * @param {string} targetId - ID of the modal overlay element
+ */
+function handleOutsideClick(event, targetId) {
+    if (event.target === event.currentTarget) {
+        closeModal(targetId);
+    }
+}
+
+// Close active modal on ESC keypress
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        const activeModal = document.querySelector('.modal-overlay.is-active');
+        if (activeModal) {
+            closeModal(activeModal.id);
+        }
+    }
+});
+
